@@ -24,3 +24,5 @@ try {
 & "C:\www\scripts\Get-AirForceTimesNews.ps1"
 & "C:\www\scripts\Get-Directory.ps1"
 & "C:\www\scripts\teams.ps1"
+
+& (Join-Path $PSScriptRoot "Get-DailyObservances.ps1")
