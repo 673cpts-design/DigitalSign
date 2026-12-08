@@ -412,6 +412,46 @@ animation:cloud-drift 220s ease-in-out infinite alternate;}
 #jber-today .today-description-content .jber-event-location {white-space:normal;overflow:visible;}
 </style>
 </head><body>
+
+<audio id="magic989" hidden preload="none"></audio>
+
+<script>
+(() => {
+  const radio = document.getElementById("magic989");
+  const stream = "https://stream.revma.ihrhls.com/zc3018";
+
+  const alaskaHour = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Anchorage",
+    hour: "2-digit",
+    hourCycle: "h23"
+  });
+
+  function updateRadio() {
+    const hour = Number(alaskaHour.format(new Date()));
+    const withinHours = hour >= 6 && hour < 18;
+
+    if (!withinHours) {
+      if (radio.hasAttribute("src")) {
+        radio.pause();
+        radio.removeAttribute("src");
+        radio.load(); // Release the live connection.
+      }
+      return;
+    }
+
+    if (!radio.hasAttribute("src") || radio.error || radio.ended) {
+      radio.src = stream;
+    }
+
+    if (radio.paused) {
+      radio.play().catch(error => console.warn("Magic 98.9:", error.message));
+    }
+  }
+
+  updateRadio();
+  setInterval(updateRadio, 5000);
+})();
+</script>
 	<img data-snow class="img-L1" src="images/Leadership/slide-000.png"/>   
 	<img data-snow class="img-L2" src="images/Leadership/slide-001.png"/>  
 	<img data-snow class="img-L3" src="images/Leadership/slide-002.png"/>  
